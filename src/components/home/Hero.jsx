@@ -92,7 +92,7 @@ const Hero = () => {
             World of Nahara
           </h1>
 
-          <Link scroll={false} href="/products">
+          <Link scroll={false} href="/collections/all">
             <WhiteBorderBtn text="Discover" />
           </Link>
         </div>

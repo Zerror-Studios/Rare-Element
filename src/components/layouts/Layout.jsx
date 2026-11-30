@@ -19,6 +19,16 @@ import SignupPopup from "@/components/common/SignupPopup";
 const Layout = ({ children }) => {
   const pathname = usePathname();
   const { isCartOpen, openCart, closeCart } = useCartStore((state) => state);
+
+  // `/?cart=open` (where /cart sends shoppers): the bag is a drawer, so it
+  // opens here and the parameter leaves the address bar.
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("cart") !== "open") return;
+    url.searchParams.delete("cart");
+    window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
+    openCart();
+  }, [openCart]);
   const { isSizeGuideOpen, sizeGuideImage, closeSizeGuide } = useSizeGuideStore((state) => state);
 
   const overlayRef = useRef()
@@ -145,7 +155,7 @@ const Layout = ({ children }) => {
       <Header openCart={openCart} />
       <MobileHeader openCart={openCart} />
       {children}
-      {pathname !== "/login" && <Footer />}
+      {pathname !== "/account/login" && <Footer />}
     </>
   );
 };

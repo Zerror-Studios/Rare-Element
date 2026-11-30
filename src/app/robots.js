@@ -19,6 +19,8 @@ import { SITE_URL, SITE_URL_CONFIGURED } from "@/utils/env";
 // shopper's payment link (PRD-028 FR-5.4).
 const DISALLOWED_PATHS = [
   "/account",
+  // The bag page (2026-12-01): per shopper, opens the drawer
+  "/cart",
   "/checkout",
   "/search",
   "/back-in-stock/",

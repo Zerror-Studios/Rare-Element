@@ -31,7 +31,7 @@ export default function CategoryClient({ meta, data, initialProducts, initialTot
   } = useCategoryStore();
 
   const breadcrumbList = [
-    { name: data?.name, slug: `/${data?.categoriesSlug || data?.slug}` }
+    { name: data?.name, slug: `/collections/${encodeURIComponent(data?.categoriesSlug || data?.slug || "")}` }
   ];
   const pathname = usePathname()
   const containerRef = useRef(null)

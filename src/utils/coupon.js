@@ -22,7 +22,7 @@
 export const COUPON_CODE_MAX_LENGTH = 64;
 export const PROMOTION_SIGN_IN_REQUIRED = "PROMOTION_SIGN_IN_REQUIRED";
 /** Sign in, then back to the checkout. */
-export const CHECKOUT_SIGN_IN_PATH = `/login?next=${encodeURIComponent("/checkout")}`;
+export const CHECKOUT_SIGN_IN_PATH = `/account/login?next=${encodeURIComponent("/checkout")}`;
 
 const COUPON_DISALLOWED = /[^A-Z0-9_-]/g;
 

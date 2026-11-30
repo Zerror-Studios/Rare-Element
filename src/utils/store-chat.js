@@ -175,9 +175,9 @@ export const getAskErrorMessage = (reason) =>
 // ─── Sign-in ──────────────────────────────────────────────────────────────
 
 /**
- * `/login?next=<path with ?chat=open>`: signing in comes back to this
+ * `/account/login?next=<path with ?chat=open>`: signing in comes back to this
  * page with the chat open (the login pages honour `next` through
  * `utils/redirect.js`).
  */
 export const getChatSignInHref = (path) =>
-  `/login?next=${encodeURIComponent(withStoreChatOpen(path || "/"))}`;
+  `/account/login?next=${encodeURIComponent(withStoreChatOpen(path || "/"))}`;

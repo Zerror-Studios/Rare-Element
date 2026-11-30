@@ -121,7 +121,7 @@ const ReviewLinkClient = () => {
             <h1 className="text-3xl font-bold">This link has expired</h1>
             <p className="uppercase mt-2">Log in to review your purchases.</p>
             <div className="w-full mt-6">
-              <GreenBoxBtn title="Log in" type="button" href="/login?next=%2Faccount%2Freviews" />
+              <GreenBoxBtn title="Log in" type="button" href="/account/login?next=%2Faccount%2Freviews" />
             </div>
           </>
         )}

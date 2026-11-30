@@ -95,6 +95,6 @@ describe("promotion messages", () => {
 
 describe("sign-in path", () => {
   it("returns to the checkout", () => {
-    assert.equal(coupon.CHECKOUT_SIGN_IN_PATH, "/login?next=%2Fcheckout");
+    assert.equal(coupon.CHECKOUT_SIGN_IN_PATH, "/account/login?next=%2Fcheckout");
   });
 });

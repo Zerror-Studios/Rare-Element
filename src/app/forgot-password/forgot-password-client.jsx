@@ -69,7 +69,7 @@ const ForgotPasswordClient = () => {
               It stays valid for 30 minutes. Check your spam folder too.
             </p>
             <div className="signup_btn">
-              <GreenBoxBtn title="Back to Login" type="button" href="/login" />
+              <GreenBoxBtn title="Back to Login" type="button" href="/account/login" />
             </div>
           </>
         ) : (
@@ -105,7 +105,7 @@ const ForgotPasswordClient = () => {
 
         <div className="not-up">
           <p>
-            Remembered it? <Link href="/login">Back to login</Link>
+            Remembered it? <Link href="/account/login">Back to login</Link>
           </p>
         </div>
       </div>

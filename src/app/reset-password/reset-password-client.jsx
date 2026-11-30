@@ -113,7 +113,7 @@ const ResetPasswordClient = () => {
               everywhere. Log in with your new password.
             </p>
             <div className="signup_btn">
-              <GreenBoxBtn title="Go to Login" type="button" href="/login" />
+              <GreenBoxBtn title="Go to Login" type="button" href="/account/login" />
             </div>
           </>
         )}
@@ -190,7 +190,7 @@ const ResetPasswordClient = () => {
 
         <div className="not-up">
           <p>
-            <Link href="/login">Back to login</Link>
+            <Link href="/account/login">Back to login</Link>
           </p>
         </div>
       </div>

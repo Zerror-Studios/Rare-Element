@@ -97,13 +97,13 @@ const Header = ({ openCart }) => {
             aria-label="Shop All Products"
             prefetch={true}
             scroll={false}
-            href="/products"
+            href="/collections/all"
             style={{
-              pointerEvents: pathname === "/products" ? "none" : "auto",
+              pointerEvents: pathname === "/collections/all" ? "none" : "auto",
             }}
           >
             <p
-              className={`text-sm hover_text ${pathname === "/products" ? "active" : ""
+              className={`text-sm hover_text ${pathname === "/collections/all" ? "active" : ""
                 }`}
             >
               All
@@ -135,10 +135,10 @@ const Header = ({ openCart }) => {
           <Link aria-label="Search products" scroll={false} href="/search" className="short_links_search">
             <RiSearchLine className="short_links_icon short_links_search_icon" aria-hidden="true" />
           </Link>
-          <Link aria-label="View Wishlist" scroll={false} href={isLoggedIn ? "/account/wishlist" : "/login"} >
+          <Link aria-label="View Wishlist" scroll={false} href={isLoggedIn ? "/account/wishlist" : "/account/login"} >
             <Image height={25} width={25} className='short_links_icon' src="/icons/heart.svg" alt="Wishlist Icon" />
           </Link>
-          <Link aria-label="My Account" scroll={false} href={isLoggedIn ? "/account/settings" : "/login"} >
+          <Link aria-label="My Account" scroll={false} href={isLoggedIn ? "/account/settings" : "/account/login"} >
             <Image height={25} width={25} className='short_links_icon' src="/icons/profile.svg" alt="Profile Icon" />
           </Link>
           <button aria-label="Open Cart" onClick={openCart}>

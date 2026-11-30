@@ -490,11 +490,11 @@ const CustomerCheckout = () => {
               <label className="">
                 <p>
                   By continuing, I confirm that I have read and accept the{" "}
-                  <Link href="/terms-of-service" target="_blank" className="text_decoration_underline ">
+                  <Link href="/policies/terms-of-service" target="_blank" className="text_decoration_underline ">
                     Terms and Conditions
                   </Link >{" "}
                   and the{" "}
-                  <Link href="/privacy-policy" target="_blank" className="text_decoration_underline ">
+                  <Link href="/policies/privacy-policy" target="_blank" className="text_decoration_underline ">
                     Privacy Policy
                   </Link >
                 </p>
@@ -547,7 +547,7 @@ const SignInToCheckout = () => {
           <GreenBoxBtn
             type="button"
             title="Sign in"
-            href={`/login?next=${encodeURIComponent(next)}`}
+            href={`/account/login?next=${encodeURIComponent(next)}`}
           />
         </div>
       </div>

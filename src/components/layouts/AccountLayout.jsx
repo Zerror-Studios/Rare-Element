@@ -16,6 +16,10 @@ const AccountLayout = ({ children }) => {
     return () => window.removeEventListener("resize", checkWidth);
   }, []);
 
+  // The sign-in page lives at /account/login (Shopify's path, 2026-12-01)
+  // but is not part of the signed-in account area: no aside or wrapper.
+  if (pathname === "/account/login") return children;
+
   const shouldShowAside =
     !isMobile || (isMobile && pathname === "/account"); 
 

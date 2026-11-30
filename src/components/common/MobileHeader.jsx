@@ -18,9 +18,9 @@ const footer_links = [
   {
     title: "Support",
     links: [
-      { label: "Privacy Policy", href: "/privacy-policy" },
-      { label: "Shipping & Returns", href: "/shipping-returns" },
-      { label: "Terms & Conditions", href: "/terms-of-service" },
+      { label: "Privacy Policy", href: "/policies/privacy-policy" },
+      { label: "Shipping & Returns", href: "/policies/shipping-policy" },
+      { label: "Terms & Conditions", href: "/policies/terms-of-service" },
     ],
   },
   {
@@ -122,13 +122,13 @@ const MobileHeader = ({ openCart }) => {
         <div className="mobile_menu_header">
           {isLoggedIn ? (
             <div className="login_header">
-              <Link scroll={false} onClick={() => closeMenu()} href={isLoggedIn ? "/account/settings" : "/login"} aria-label="My account">
+              <Link scroll={false} onClick={() => closeMenu()} href={isLoggedIn ? "/account/settings" : "/account/login"} aria-label="My account">
                 <Image height={25} width={25} className='short_links_icon' src="/icons/profile.svg" alt="" />
               </Link>
               <h2 className='text-xl'>{user?.firstName ? `Welcome, ${user.firstName}` : "Welcome"}</h2>
             </div>
           ) : (
-            <Link scroll={false} href={"/login"} onClick={() => closeMenu()} title='login'>
+            <Link scroll={false} href={"/account/login"} onClick={() => closeMenu()} title='login'>
               <p className='text-base uppercase '>Sign in</p>
             </Link>
           )}
@@ -140,7 +140,7 @@ const MobileHeader = ({ openCart }) => {
             <RiArrowRightSLine size={16} />
           </Link>
           <div className="">
-            <Link prefetch scroll={false} href={"/products"} className='menu_links_iner' onClick={() => closeMenu()} title='view all products'>
+            <Link prefetch scroll={false} href={"/collections/all"} className='menu_links_iner' onClick={() => closeMenu()} title='view all products'>
               <h2 className='text-3xl capitalize '>Categories</h2>
               <RiArrowRightSLine size={16} />
             </Link>
@@ -165,7 +165,7 @@ const MobileHeader = ({ openCart }) => {
             <RiArrowRightSLine size={16} />
           </Link> */}
 
-          <Link scroll={false} href={"/contact"} title='contact' className='menu_links_iner' onClick={() => closeMenu()}>
+          <Link scroll={false} href={"/pages/contact"} title='contact' className='menu_links_iner' onClick={() => closeMenu()}>
             <h2 className='text-3xl capitalize '>contact</h2>
             <RiArrowRightSLine size={16} />
           </Link>
@@ -206,7 +206,7 @@ const MobileHeader = ({ openCart }) => {
           <Link scroll={false} aria-label="Search products" href="/search" className="short_links_search">
             <RiSearchLine className="short_links_icon short_links_search_icon" aria-hidden="true" />
           </Link>
-          <Link scroll={false} aria-label="Wishlist" href={isLoggedIn ? "/account/wishlist" : "/login"}>
+          <Link scroll={false} aria-label="Wishlist" href={isLoggedIn ? "/account/wishlist" : "/account/login"}>
             <Image height={25} width={25} className='short_links_icon' src="/icons/heart.svg" alt="" />
           </Link>
           <button type="button" className="mobile_icon_btn" onClick={openCart} aria-label="Open cart">

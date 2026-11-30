@@ -28,7 +28,7 @@ const OrderStatusSignIn = () => {
   return (
     <p className="order_status_signin text-base">
       <Link
-        href={`/login?next=${encodeURIComponent(ORDERS_PATH)}`}
+        href={`/account/login?next=${encodeURIComponent(ORDERS_PATH)}`}
         className="underline"
       >
         Sign in with your email

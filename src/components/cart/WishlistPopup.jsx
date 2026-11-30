@@ -46,7 +46,7 @@ const WishlistPopup = ({ item, popupActive, setPopupActive, handleAddItem, handl
         if (!isLoggedIn) {
             setPopupActive(false);
             onClose?.();
-            router.push('/login');
+            router.push('/account/login');
             return;
         }
         // toggleWishlist removes a product that is already saved, so only

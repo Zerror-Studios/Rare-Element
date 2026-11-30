@@ -32,7 +32,7 @@ export const featureData = [
   {
     id: 2,
     title: "Free Shipping",
-    href: "/shipping-returns",
+    href: "/policies/shipping-policy",
     img: "/icons/shipping.svg",
     animationData: FreeShipping,
     desc: "Enjoy seamless, complimentary delivery across India on all orders.",
@@ -62,13 +62,13 @@ const footerLinksData = [
     links: [
       { label: "Home", href: "/" },
       // { label: "About ", href: "/about" },
-      { label: "Contact", href: "/contact" },
+      { label: "Contact", href: "/pages/contact" },
     ],
   },
   {
     title: "Category",
     links: [
-      { label: "All", href: "/products" },
+      { label: "All", href: "/collections/all" },
       { label: "Rings", href: "/rings" },
       { label: "Earrings", href: "/earings" },
       { label: "Bracelet", href: "/bracelets" },
@@ -78,9 +78,9 @@ const footerLinksData = [
   {
     title: "Support",
     links: [
-      { label: "Privacy Policy", href: "/privacy-policy" },
-      { label: "Shipping & Returns", href: "/shipping-returns" },
-      { label: "Terms & Conditions", href: "/terms-of-service" },
+      { label: "Privacy Policy", href: "/policies/privacy-policy" },
+      { label: "Shipping & Returns", href: "/policies/shipping-policy" },
+      { label: "Terms & Conditions", href: "/policies/terms-of-service" },
       // PRD-014 FR-1.9: reopens the consent banner (utils/consent.js).
       { label: "Cookie preferences", action: "consent" },
     ],

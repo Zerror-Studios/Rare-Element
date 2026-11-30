@@ -192,7 +192,7 @@ const CartDrawer = ({ isOpen, closeCart, overlayRef }) => {
       // guest bag is merged at sign-in.
       if (!isLoggedIn && !allowsGuest) {
         toast.info("Please log in to check out.");
-        await router.push(`/login?next=${encodeURIComponent("/checkout")}`);
+        await router.push(`/account/login?next=${encodeURIComponent("/checkout")}`);
       } else {
         await router.push("/checkout");
       }

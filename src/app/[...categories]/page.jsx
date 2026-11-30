@@ -1,44 +1,33 @@
-import { cache } from 'react'
-import { GET_CLIENT_SIDE_CATEGORY_BY_SLUG } from '@/graphql'
-import { serverQuery } from '@/lib/server-query'
-import CategoryClient from './category-client'
-import { notFound } from 'next/navigation'
-import { isNotFoundError } from '@/utils/errors'
-import { indexableRobots, toCanonicalUrl } from '@/utils/env'
+/**
+ * Legacy category paths (2026-12-01, backend PRD-053 context)
+ *
+ * Categories lived at `/<slug>` until the store moved to Shopify's paths;
+ * they are now at `/collections/<slug>`. Search engines still hold the old
+ * URLs, so this catch-all only forwards: the category a path names answers
+ * one 308 to its own `/collections/<slug>` (query kept), anything else is a
+ * 404. It renders nothing itself.
+ */
 
-export const revalidate = 300;
+import { cache } from "react";
+import { notFound, permanentRedirect } from "next/navigation";
+import { GET_CLIENT_SIDE_CATEGORY_BY_SLUG } from "@/graphql";
+import { serverQuery } from "@/lib/server-query";
+import { isNotFoundError } from "@/utils/errors";
 
-// No page is built ahead: each is rendered on its first visit, then cached
-// and rebuilt every `revalidate` seconds (ISR). Without this export a
-// dynamic segment is rendered on every request and sent as no-store, so
-// the CDN can't cache it.
-export async function generateStaticParams() {
-  return [];
-}
+// Reads the query string to keep it on the redirect.
+export const dynamic = "force-dynamic";
 
-const PAGE_SIZE = 12;
-
-const defaultMeta = {
-  title: "Shop by Category – Fine Jewellery by Nahara",
-  description: "Browse jewellery categories including rings, earrings, necklaces, bracelets, and anklets crafted with gold, diamonds, and silver.",
-  keywords: [
-    "jewellery categories",
-    "rings earrings necklaces",
-    "Nahara jewellery"
-  ],
-  robots: "index, follow",
-};
+// ─── Helpers ──────────────────────────────────────────────────────────────
 
 /**
  * The category for a slug, or null when it doesn't exist. Other failures
- * throw to the error boundary, so a backend blip is never cached as a 404
- * (SF-14). Shared by generateMetadata and the page within a request.
+ * throw to the error boundary, so a backend blip is never a 404 (SF-14).
  */
 const getCategory = cache(async (slug) => {
   try {
     const response = await serverQuery(GET_CLIENT_SIDE_CATEGORY_BY_SLUG, {
       slug,
-      limit: PAGE_SIZE,
+      limit: 1,
       offset: 0,
     });
     return response?.getClientSideCategory || null;
@@ -48,48 +37,52 @@ const getCategory = cache(async (slug) => {
   }
 });
 
-export async function generateMetadata({ params }) {
-  const { categories } = await params;
-  const slug = categories[categories.length - 1];
-  const category = await getCategory(slug);
-  if (!category) return { title: "Category not found" };
+/** The requested path as one slug ("a/b"), each segment decoded. */
+const toRequestedSlug = (categories = []) =>
+  categories
+    .map((segment) => {
+      try {
+        return decodeURIComponent(segment);
+      } catch {
+        return segment;
+      }
+    })
+    .join("/");
 
-  const seo = category.seo || {};
-  const path = `/${categories.join("/")}`;
-
-  return {
-    // A merchant SEO title is complete; the category name gets the template.
-    title: seo.title ? { absolute: seo.title } : category.name || defaultMeta.title,
-    description: seo.description || category.description || defaultMeta.description,
-    keywords: seo.keywords?.length ? seo.keywords : defaultMeta.keywords,
-    robots: indexableRobots(seo.robots || defaultMeta.robots),
-    alternates: { canonical: seo.canonical || toCanonicalUrl(path) },
-  };
-}
-
-// No `loading.jsx` in this route (removed 2026-11-11): a loading boundary
-// makes the page stream, and a missing category then answered 200 instead of
-// 404 (SF-14, found by the kit's live check). The category is read before
-// anything renders, as the product page does.
-export default async function Page({ params }) {
-  const { categories } = await params;
-  const slug = categories[categories.length - 1];
-  const category = await getCategory(slug);
-
-  if (!category) {
-    notFound();
+/** The whole path as a slug first (a nested slug), then its last segment. */
+const findCategory = async (categories = []) => {
+  const requested = toRequestedSlug(categories);
+  if (categories.length > 1) {
+    // A slug the API refuses (it holds a `/`) just falls back to the segment
+    const whole = await getCategory(requested).catch(() => null);
+    if (whole) return whole;
   }
+  return await getCategory(requested.split("/").pop());
+};
 
-  const { _id, name, description, imgsrc, banner, slug: categoriesSlug, seo, products, productsCount } = category;
+/** `?a=1&b=2` from Next's searchParams object, or "". */
+const toQueryString = (searchParams = {}) => {
+  const query = new URLSearchParams();
+  for (const [name, value] of Object.entries(searchParams)) {
+    for (const item of [].concat(value ?? [])) query.append(name, item);
+  }
+  const text = query.toString();
+  return text ? `?${text}` : "";
+};
 
-  return (
-    <CategoryClient
-      // A new category starts with its own sort and list (W2-STORE).
-      key={slug}
-      meta={seo || defaultMeta}
-      data={{ _id, name, description, imgsrc, banner, categoriesSlug }}
-      initialProducts={products || []}
-      initialTotalCount={productsCount || 0}
-    />
+// ─── Page ─────────────────────────────────────────────────────────────────
+
+export const metadata = {
+  robots: "noindex, nofollow",
+};
+
+export default async function Page({ params, searchParams }) {
+  const { categories } = await params;
+  const category = await findCategory(categories);
+  if (!category?.slug) notFound();
+
+  const query = toQueryString(await searchParams);
+  permanentRedirect(
+    `/collections/${encodeURIComponent(category.slug)}${query}`,
   );
 }

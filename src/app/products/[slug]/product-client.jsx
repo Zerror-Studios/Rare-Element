@@ -34,7 +34,7 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function ProductClient({ meta, data, productList, slug, reviews = [], reviewCount = 0, reviewSummary = null }) {
   const breadcrumbList = [
-    { name: data?.categories?.[0]?.name || "Products", slug: data?.categories?.[0]?.slug ? `/${data.categories[0].slug}` : "/products" },
+    { name: data?.categories?.[0]?.name || "Products", slug: data?.categories?.[0]?.slug ? `/collections/${encodeURIComponent(data.categories[0].slug)}` : "/collections/all" },
     { name: data?.name, slug: `/products/${data?.slug}` }
   ];
 

@@ -1,27 +1,27 @@
 export const MenuData = [
   {
     title: "Rings",
-    link: "/rings",
+    link: "/collections/rings",
     image: "/images/homepage/category/Rings.webp"
   },
   {
     title: "Earrings",
-    link: "/earings",
+    link: "/collections/earings",
     image: "/images/homepage/category/Earring.webp"
   },
   {
     title: "Necklaces",
-    link: "/necklaces",
+    link: "/collections/necklaces",
     image: "/images/homepage/category/Necklace.webp"
   },
   {
     title: "Bracelets",
-    link: "/bracelets",
+    link: "/collections/bracelets",
     image: "/images/homepage/category/Bracelet.webp"
   },
   // {
   //   title: "Anklets",
-  //   link: "/anklets",
+  //   link: "/collections/anklets",
   //   image: "/images/homepage/category/anklets.svg"
   // },
 ];

@@ -34,7 +34,7 @@ export const useWishlist = () => {
   const toggle = async (productId, variantId, { silent = false } = {}) => {
     if (!isLoggedIn) {
       toast.info("Please login to add to wishlist");
-      router.push("/login");
+      router.push("/account/login");
       return null;
     }
     try {

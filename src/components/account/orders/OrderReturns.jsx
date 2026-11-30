@@ -8,7 +8,7 @@
  * quantity stepper capped at `returnableQty`; one reason and condition
  * apply to the request. The order's `returnRequests` follow with their
  * status, and a REQUESTED one can be withdrawn. The policy text is the
- * store's own page (`/shipping-returns`); the API carries none.
+ * store's own page (`/policies/shipping-policy`); the API carries none.
  */
 
 import React, { useEffect, useState } from "react";
@@ -30,7 +30,7 @@ import {
 } from "@/utils/order-detail";
 import { formatePrice } from "@/utils/Util";
 
-const RETURNS_POLICY_PATH = "/shipping-returns";
+const RETURNS_POLICY_PATH = "/policies/shipping-policy";
 
 const OrderReturns = ({
   orderId,

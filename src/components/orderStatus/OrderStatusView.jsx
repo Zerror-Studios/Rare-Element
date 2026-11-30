@@ -251,7 +251,7 @@ const OrderStatusView = ({ status, errorKey = null }) => {
 
         <OrderStatusSignIn />
         <div className="order_status_actions">
-          <GreenBoxBtn type="button" title="Continue Shopping" href="/products" />
+          <GreenBoxBtn type="button" title="Continue Shopping" href="/collections/all" />
         </div>
       </div>
     </section>

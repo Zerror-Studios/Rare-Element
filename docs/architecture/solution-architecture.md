@@ -28,7 +28,7 @@ flowchart LR
 ```mermaid
 flowchart TB
     subgraph Server["Server (RSC)"]
-        MW["proxy.js (kit createZcomMiddleware)<br/>/v1/graphql → gateway with edge headers · /.well-known/zcom-store<br/>suspended → branded 503 · /account/* → /login?next= without a session cookie (checkout open to guests, PRD-041)"]
+        MW["proxy.js (kit createZcomMiddleware)<br/>/v1/graphql → gateway with edge headers · /.well-known/zcom-store<br/>suspended → branded 503 · /account/* (not /account/login) → /account/login?next= without a session cookie (checkout open to guests, PRD-041)"]
         L["app/layout.jsx<br/>next/font Inter · kit CONSENT_DEFAULT_SCRIPT + ConsentBanner · providers · metadataBase"]
         P["route page.jsx<br/>serverQuery() (lib/server-query.js = kit zcomFetch, 300 s)<br/>metadata / generateMetadata (canonical per route)<br/>notFound() only on null / NOT_FOUND; else app/error.jsx"]
         LD["loading.jsx (per route; none at the root: the home skeleton is in the (home) group,<br/>so product pages answer a real 404 / 308)"]
@@ -50,13 +50,14 @@ flowchart TB
 | Route | Server data | Caching |
 |---|---|---|
 | `/` | Home collections | `revalidate = 300` (ISR) |
-| `/products` | Product list | ISR 300 |
+| `/collections/all` | Product list (`app/collections/all/`; was `/products`) | ISR 300 |
 | `/products/[slug]` | Product detail, `generateMetadata` (seo, Open Graph, Twitter), Product JSON-LD (offers; `availability` from `Product.availability` when the store's stock signal is on, PRD-020 FR-14), latest 10 approved reviews (`getReviews`, PRD-014 FR-2.8); an id permanently redirects to the slug | ISR 300 |
 | `/search?q=` | Product search, `filters.search` on `getClientSideProducts` (client, PRD-014 FR-2.8) | Dynamic, `noindex, follow` |
 | `/sitemap.xml`, `/robots.txt` | `app/sitemap.js` (static pages, categories, ≤ 1000 published products) and `app/robots.js` (sitemap URL from `NEXT_PUBLIC_SITE_URL`), PRD-014 FR-2.8 | Sitemap revalidated hourly; robots static |
-| `/[...categories]` | Category listing, `generateMetadata`; an unknown path answers a real 404 (no `loading.jsx` here) | ISR 300 |
+| `/collections/[slug]` | Category listing (`app/collections/[slug]/`, one segment), `generateMetadata`; an unknown slug answers a real 404 (no `loading.jsx` here); another spelling of a category (e.g. a nested slug's last part) answers 308 to `/collections/<category.slug>`, and canonical, metadata and breadcrumbs are always that URL (2026-12-01) | ISR 300 |
+| Legacy paths (owner, 2026-12-01: Shopify's paths; the live store's old URLs are indexed) | `next.config.mjs` `redirects()`: `/products`, `/collections` → `/collections/all`; `/collections/:c/products/:p` → `/products/:p`; `/contact` → `/pages/contact`; `/privacy-policy`, `/terms-of-service` → `/policies/…`; `/shipping-returns` → `/policies/shipping-policy`; `/login` → `/account/login`; `/account/order/:id` → `/account/orders/:id`. `app/[...categories]/page.jsx` only forwards a category's old `/<slug>` (or `/<a>/<b>`) to `/collections/<slug>` with the query, else 404 (`/blogs` too: no blog). One 308 each, query kept | — (the forwarder is dynamic) |
 | `/lookbook`, `/lookbook/[slug]` | Backend lookbooks through the kit (`getLookbooks`, `getLookbook`; PRD-027 D10): cover grid, then hero, featured products and one look section per look; an old slug → 308, unknown → 404; in the sitemap | ISR 300 |
-| `/account`, `/account/settings`, `/account/wishlist`, `/account/order/[id]` (`/account/offers` removed, PRD-014 UX-06; the order page shows `displayStatus`, tracking, Cancel and returns, PRD-015 FR-20) | Per user (client side) | Dynamic, never cached |
+| `/account`, `/account/settings`, `/account/wishlist`, `/account/orders/[id]` (`/account/offers` removed, PRD-014 UX-06; the order page shows `displayStatus`, tracking, Cancel and returns, PRD-015 FR-20) | Per user (client side) | Dynamic, never cached |
 | `/checkout` | Signed in: the customer's own cart (no id in the URL; `/checkout/<id>` was removed 2026-11-12); signed out: the kit guest checkout on the guest bag, or "Sign in to check out" when accounts are REQUIRED (PRD-041) | Dynamic, public |
 | `/orders/status/[token]` | PRD-041: the kit's `getOrderStatus(token)` on the server (shopper IP, never cached); unknown token → 404 with "Contact us"; outage → error with the contact | Dynamic, `noindex, nofollow`, `no-referrer`, canonical without the token |
 | `/checkout/start` | PRD-034 FR-1.9: parses `?products=`, `getVariantAvailability` → `addItemToCart` per line, then checkout (guests too unless accounts are REQUIRED, PRD-041) or login (client) | Dynamic, noindex, public |
@@ -65,8 +66,9 @@ flowchart TB
 | `/unsubscribe` | Reads `?email=&token=` once, strips them from the URL, calls `unsubscribeNewsletter` (client, VCON-1) | Static shell, `noindex,nofollow` |
 | `/back-in-stock/confirm` | Reads `?token=` once, strips it from the URL, calls `confirmBackInStock(token)` (client, CP-22): confirmed, expired-or-used, rate-limited (`extensions.reason`) and network states. A guest's notify-me alert sends nothing until this runs | Static shell, `noindex,nofollow`, robots-disallowed |
 | `/forgot-password`, `/reset-password` | Password reset (PRD-003 FR-0.5): `customerRequestPasswordReset` (uniform answer), then the emailed link `/reset-password?token=…` is read once, stripped from the URL and sent with `customerResetPassword` (client) | Static shells, `noindex, nofollow` |
-| `/login` | PRD-041: the kit's `useCodeSignIn` (email code, also the sign-up) or the password form | Static shell, `noindex, nofollow` |
-| `/about`, `/contact`, legal pages | — | Static |
+| `/account/login` | PRD-041: the kit's `useCodeSignIn` (email code, also the sign-up) or the password form; public under `/account` (`loginGuard.publicPaths`), rendered without the account aside | Static shell, `noindex, nofollow` |
+| `/cart` | No page: a temporary redirect (307) to `/?cart=open`; `Layout.jsx` opens the bag drawer and drops the parameter. The backend's abandoned-checkout links land here (2026-12-01) | Redirect |
+| `/pages/contact`, `/policies/privacy-policy`, `/policies/terms-of-service`, `/policies/shipping-policy` (`about-demo` is an unlinked noindex draft) | — | Static |
 
 ## 3. Data access
 
@@ -163,7 +165,7 @@ sequenceDiagram
     OS->>GW: server getOrderStatus(token) (never cached, shopper IP) → view, or 404 "Contact us"
 ```
 
-The guest checkout token lives only in the kit (`GuestCheckoutStore`, `sessionStorage`, this tab). Redirect payment apps come back through `/checkout/payment-return` (kit `usePaymentReturn`), which goes to the status page whenever the kit has a status token. `/login` is the kit's `useCodeSignIn` (email → 6-digit code; the sign-up too), with "Sign in with password instead"; "Already have an account? Sign in" at checkout returns to `/checkout`, where the signed-in checkout opens the bag merged at sign-in. Account › Orders › an order links "View order status" (`useMyOrderStatusToken`).
+The guest checkout token lives only in the kit (`GuestCheckoutStore`, `sessionStorage`, this tab). Redirect payment apps come back through `/checkout/payment-return` (kit `usePaymentReturn`), which goes to the status page whenever the kit has a status token. `/account/login` is the kit's `useCodeSignIn` (email → 6-digit code; the sign-up too), with "Sign in with password instead"; "Already have an account? Sign in" at checkout returns to `/checkout`, where the signed-in checkout opens the bag merged at sign-in. Account › Orders › an order links "View order status" (`useMyOrderStatusToken`).
 
 ## 6. Presentation layer
 
@@ -207,5 +209,5 @@ flowchart LR
 ## PRD-020 stock signal and PRD-015 post-purchase (2026-10-26, not browser-tested)
 
 - **Stock (FR-12, FR-14):** `utils/stock-signal.js` (twin of deveshe `utils/stock-signal.util.js`) maps the nullable `availability` / `availableQuantity` to states; `null` is today's behaviour everywhere. The PDP reads the ISR value, then `hooks/useVariantAvailability.jsx` (`getVariantAvailability`, ≤ 50 ids, never cached server-side) on mount and on a variant change; a failed read keeps the ISR value. Sold-out options are struck through (`aria-label="<value>, sold out"`, still selectable); a sold-out selection shows "Sold out" + "Notify me" (an email field for guests, no login); `LOW_STOCK` shows "Only N left" (opt-in count) or "Low stock". Listing cards show "Sold out" / "Low stock" ribbons from `Product.availability`; the store's `SHOW | SORT_LAST | HIDE` is applied by the server. The cart drawer re-reads on open: a sold-out line shows "Sold out" (Remove stays) and checkout is held with "Remove sold-out items to continue". JSON-LD `offers.availability` comes from the rollup (`utils/product-offers.js`). `select_variant.in_stock` uses the signal when non-null.
-- **Post-purchase (FR-20):** `/account/order/[id]` shows the server's `displayStatus`, a tracking block (`shipment { courier awb trackingUrl tracking }`; https links only; the latest five scans), Cancel when `canCancel` (inline confirmation, `cancelMyOrder`), "Request a return" while `returnableItems` is non-empty (per-line steppers capped at `returnableQty`, reason, condition, return-by date, link to `/shipping-returns`; `createReturnRequest` with line ids) and the order's `returnRequests` with "Withdraw" on a REQUESTED one (`cancelMyReturnRequest`). Helpers in `utils/order-detail.js`; every refusal reason is mapped in `utils/errors.js` (also PRD-016 `STORE_ORDERS_PAUSED`).
+- **Post-purchase (FR-20):** `/account/orders/[id]` shows the server's `displayStatus`, a tracking block (`shipment { courier awb trackingUrl tracking }`; https links only; the latest five scans), Cancel when `canCancel` (inline confirmation, `cancelMyOrder`), "Request a return" while `returnableItems` is non-empty (per-line steppers capped at `returnableQty`, reason, condition, return-by date, link to `/policies/shipping-policy`; `createReturnRequest` with line ids) and the order's `returnRequests` with "Withdraw" on a REQUESTED one (`cancelMyReturnRequest`). Helpers in `utils/order-detail.js`; every refusal reason is mapped in `utils/errors.js` (also PRD-016 `STORE_ORDERS_PAUSED`).
 - Tests: `test/stock-signal.test.mjs`, `test/order-detail.test.mjs`.

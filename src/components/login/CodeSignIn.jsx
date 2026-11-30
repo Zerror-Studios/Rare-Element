@@ -42,6 +42,12 @@ const CodeSignIn = ({ onUsePassword, inactive = false }) => {
   const signIn = useCodeSignIn();
   const [email, setEmail] = useState("");
   const [emailError, setEmailError] = useState("");
+
+  // The account-invite email links `/account/login?email=<address>`
+  useEffect(() => {
+    const invited = new URLSearchParams(window.location.search).get("email");
+    if (invited) setEmail(invited.trim().slice(0, 254));
+  }, []);
   const [code, setCode] = useState("");
   const [isFinishing, setIsFinishing] = useState(false);
   const codeInputRef = useRef(null);

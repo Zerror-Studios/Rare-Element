@@ -29,7 +29,7 @@ export default function OrderStatusNotFound() {
           {SUPPORT_EMAIL}
         </Link>
         <div className="w-full mt-8 flex flex-col payment_failed_actions">
-          <GreenBoxBtn type="button" title="Contact us" href="/contact" />
+          <GreenBoxBtn type="button" title="Contact us" href="/pages/contact" />
           <GreenBoxBtn type="button" title="Continue Shopping" href="/" />
         </div>
       </div>

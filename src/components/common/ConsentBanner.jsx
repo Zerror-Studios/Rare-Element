@@ -119,7 +119,7 @@ const ConsentBanner = () => {
         site is used, and marketing cookies (Google, Meta) to measure our ads.
         You can change this at any time from &ldquo;Cookie preferences&rdquo;
         in the footer. Read our{" "}
-        <Link href="/privacy-policy" className="underline">
+        <Link href="/policies/privacy-policy" className="underline">
           privacy policy
         </Link>
         .

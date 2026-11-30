@@ -58,7 +58,7 @@ export default async function Page() {
         <div className="lookbook_empty">
           <p className="text-base">Our next lookbook is being styled. Meanwhile, discover the collection.</p>
           <div className="lookbook_cta">
-            <GreenBoxBtn type="button" title="Shop all" href="/products" />
+            <GreenBoxBtn type="button" title="Shop all" href="/collections/all" />
           </div>
         </div>
       ) : (

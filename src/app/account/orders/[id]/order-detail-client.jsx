@@ -201,7 +201,7 @@ const OrderDetailClient = () => {
           <p className='uppercase bold text-base'>Return & Refund Information</p>
 
           <div className="purchases_orderFooter_inner order_open_prdct">
-            <Link scroll={false} href={`/shipping-returns`} className="text-sm">
+            <Link scroll={false} href={`/policies/shipping-policy`} className="text-sm">
               <p className="text-sm">Shipping & Returns</p>
             </Link>
           </div>

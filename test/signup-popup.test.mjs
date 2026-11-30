@@ -24,8 +24,11 @@ describe("page types", () => {
       "/products/gold-ring": "PRODUCT",
       "/products/gold-ring/": "PRODUCT",
       "/products": "OTHER",
-      "/rings": "COLLECTION",
-      "/rings/solitaire": "COLLECTION",
+      "/collections/all": "COLLECTION",
+      "/collections/rings": "COLLECTION",
+      "/collections": "OTHER",
+      // Legacy category paths only forward to /collections/<slug>
+      "/rings": "OTHER",
       "/checkout": "CHECKOUT",
       "/checkout/payment-return": "CHECKOUT",
       "/account/settings": "ACCOUNT",
@@ -33,7 +36,8 @@ describe("page types", () => {
       "/pay/abc": "ORDER",
       "/search": "OTHER",
       "/lookbook/summer": "OTHER",
-      "/contact": "OTHER",
+      "/pages/contact": "OTHER",
+      "/policies/privacy-policy": "OTHER",
       "": "HOME",
     };
     for (const [path, type] of Object.entries(cases)) {
@@ -42,7 +46,7 @@ describe("page types", () => {
   });
 
   it("keeps the pop-up off the sign-in and token pages", () => {
-    for (const path of ["/login", "/forgot-password", "/reset-password", "/review", "/back-in-stock"]) {
+    for (const path of ["/account/login", "/forgot-password", "/reset-password", "/review", "/back-in-stock"]) {
       assert.ok(popup.SIGNUP_POPUP_BLOCKED_PATHS.includes(path), path);
     }
   });

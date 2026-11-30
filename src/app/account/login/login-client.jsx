@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * /login (backend PRD-041 FR-11, FR-12): the email code first
+ * /account/login (backend PRD-041 FR-11, FR-12): the email code first
  * (`CodeSignIn`, also the sign-up), "Sign in with password instead" slides
  * to the password form (`Login`) for customers who have one. Both go to
  * `?next=` after signing in.

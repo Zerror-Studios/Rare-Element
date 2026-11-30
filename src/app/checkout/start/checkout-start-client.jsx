@@ -70,7 +70,7 @@ const CheckoutStartClient = ({ products }) => {
         router.replace(
           isLoggedIn || allowsGuest
             ? checkoutPath
-            : `/login?next=${encodeURIComponent(checkoutPath)}`,
+            : `/account/login?next=${encodeURIComponent(checkoutPath)}`,
         );
       })
       .catch(() => setOpenError("ADD_FAILED"));
@@ -102,12 +102,12 @@ const CheckoutStartClient = ({ products }) => {
         <p className="uppercase mt-2">{getCheckoutStartMessage(error)}</p>
         <p className="mt-4">
           Browse the shop instead:{" "}
-          <Link className="underline" href="/products">
+          <Link className="underline" href="/collections/all">
             all products
           </Link>
         </p>
         <div className="w-full mt-8 flex flex-col payment_failed_actions">
-          <GreenBoxBtn type="button" title="Continue Shopping" href="/products" />
+          <GreenBoxBtn type="button" title="Continue Shopping" href="/collections/all" />
         </div>
       </div>
     </div>

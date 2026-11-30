@@ -15,6 +15,7 @@ import {
   trackSizeGuideOpen,
 } from "@/utils/analytics-events";
 import { usePathname } from "next/navigation";
+import { linkedVariantOf } from "@/utils/linked-variant";
 import {
   isChoiceSoldOut,
   resolveVariantSignal,
@@ -146,6 +147,23 @@ const ProductContant = ({
 
   useEffect(() => {
     clearVariants();
+    // A feed or email link names its variant (`?variant=<id>`): show it
+    // chosen, as Merchant Center expects on landing.
+    const linked = linkedVariantOf(data);
+    if (!linked) return;
+    setSelectedVariants(linked.selection);
+    setVariantMatched(linked.variant);
+    setFinalPrice(linked.variant.price || 0);
+    setCartBtn(true);
+    // The photos of the linked choice, as a click on it would show
+    const pictured = options
+      .flatMap((option) => option?.choices || [])
+      .find(
+        (choice) =>
+          choice?.assetsId?.length &&
+          Object.values(linked.selection).includes(choice.name),
+      );
+    if (pictured) setAssetsFilter(pictured.assetsId);
   }, [pathname]);
 
   // const accordionData = useMemo(() => {
@@ -229,7 +247,7 @@ const ProductContant = ({
             <div className="productDetail_info_left">
               {data?.categories?.map((item) => {
                 return (
-                  <Link prefetch key={item?._id} scroll={false} href={`/${item?.slug || ""}`} >
+                  <Link prefetch key={item?._id} scroll={false} href={item?.slug ? `/collections/${encodeURIComponent(item.slug)}` : "/collections/all"} >
                     <p className="productDetail_category text-lg">{item?.name || ""}</p>
                   </Link>
                 )

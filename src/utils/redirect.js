@@ -9,13 +9,18 @@ import { safeNextPath } from "@zcom/storefront-kit/core";
 
 const DEFAULT_PATH = "/";
 
+// The kit refuses `/login` as a target; this store's sign-in page is
+// `/account/login` since the Shopify paths (2026-12-01), refused here.
+const LOGIN_PATH_PATTERN = /^\/account\/login(?:[/?#]|$)/;
+
 /** Same-origin path (`/path?query#hash`) for `next`, or `fallback`. */
 export const getSafeNextPath = (next, fallback = DEFAULT_PATH, origin) => {
   const value = Array.isArray(next) ? next[0] : next;
   if (typeof value !== "string") return fallback;
-  return origin
+  const path = origin
     ? safeNextPath(value, origin, fallback)
     : safeNextPath(value, undefined, fallback);
+  return LOGIN_PATH_PATTERN.test(path) ? fallback : path;
 };
 
 /** Safe `?next=` of the current page (set by the proxy's login guard). */

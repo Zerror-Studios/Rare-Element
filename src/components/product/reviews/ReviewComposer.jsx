@@ -132,7 +132,7 @@ const ReviewComposer = ({ productId }) => {
     return (
       <div className="review_composer" id="write-review">
         <Link
-          href={`/login?next=${encodeURIComponent(`${pathname}#write-review`)}`}
+          href={`/account/login?next=${encodeURIComponent(`${pathname}#write-review`)}`}
           className="text-base underline"
         >
           Log in to write a review

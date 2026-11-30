@@ -89,6 +89,49 @@ const nextConfig = {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
 
+  // The store's pages sit on Shopify's paths (owner, 2026-12-01; backend
+  // PRD-053 context). This live store's old paths are indexed, so each
+  // answers one permanent 308 to its new page; Next keeps the query string.
+  // Old category paths (`/<slug>`) are forwarded by `app/[...categories]`,
+  // which has to look the category up first.
+  async redirects() {
+    return [
+      // The bag is a drawer, never a page: links to /cart (abandoned-checkout
+      // email, WhatsApp, automations) open it over the home page.
+      { source: "/cart", destination: "/?cart=open", permanent: false },
+      { source: "/products", destination: "/collections/all", permanent: true },
+      { source: "/collections", destination: "/collections/all", permanent: true },
+      // Shopify's alias URL for a product seen in a collection
+      {
+        source: "/collections/:collection/products/:product",
+        destination: "/products/:product",
+        permanent: true,
+      },
+      { source: "/contact", destination: "/pages/contact", permanent: true },
+      {
+        source: "/privacy-policy",
+        destination: "/policies/privacy-policy",
+        permanent: true,
+      },
+      {
+        source: "/terms-of-service",
+        destination: "/policies/terms-of-service",
+        permanent: true,
+      },
+      {
+        source: "/shipping-returns",
+        destination: "/policies/shipping-policy",
+        permanent: true,
+      },
+      { source: "/login", destination: "/account/login", permanent: true },
+      {
+        source: "/account/order/:id",
+        destination: "/account/orders/:id",
+        permanent: true,
+      },
+    ];
+  },
+
   // Same-origin API (PRD-001 FR-1.4): `/v1/graphql` is proxied by
   // `src/proxy.js` (the kit's middleware), which also sets the gateway
   // edge headers (PRD-002 R2-C1); a config rewrite can't add request headers.

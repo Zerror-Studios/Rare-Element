@@ -332,7 +332,7 @@ const GuestCheckout = () => {
           Add something you love, then come back to check out.
         </p>
         <div className="w-full">
-          <GreenBoxBtn type="button" title="Continue Shopping" href="/products" />
+          <GreenBoxBtn type="button" title="Continue Shopping" href="/collections/all" />
         </div>
       </div>
     </div>
@@ -354,7 +354,7 @@ const GuestCheckout = () => {
   }
   if (response && !hasItems) return emptyBag;
 
-  const signInPath = `/login?next=${encodeURIComponent("/checkout")}`;
+  const signInPath = `/account/login?next=${encodeURIComponent("/checkout")}`;
 
   return (
     <>
@@ -394,11 +394,11 @@ const GuestCheckout = () => {
               <label className="">
                 <p>
                   By continuing, I confirm that I have read and accept the{" "}
-                  <Link href="/terms-of-service" target="_blank" className="text_decoration_underline ">
+                  <Link href="/policies/terms-of-service" target="_blank" className="text_decoration_underline ">
                     Terms and Conditions
                   </Link>{" "}
                   and the{" "}
-                  <Link href="/privacy-policy" target="_blank" className="text_decoration_underline ">
+                  <Link href="/policies/privacy-policy" target="_blank" className="text_decoration_underline ">
                     Privacy Policy
                   </Link>
                 </p>

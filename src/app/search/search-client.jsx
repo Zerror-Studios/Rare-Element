@@ -149,7 +149,7 @@ const SearchClient = ({ initialTerm = "" }) => {
         {canSearch && !error && !isLoading && products.length === 0 && (
           <div className="search_message">
             <h2 className="text-xl">No products match “{initialTerm}”</h2>
-            <Link href="/products" className="text_decoration_underline">
+            <Link href="/collections/all" className="text_decoration_underline">
               Browse all products
             </Link>
           </div>

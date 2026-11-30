@@ -27,18 +27,18 @@ const SITEMAP_LOOKBOOK_LIMIT = 50;
 
 const STATIC_PATHS = [
   { path: "/", priority: 1 },
-  { path: "/products", priority: 0.9 },
-  { path: "/contact", priority: 0.5 },
-  { path: "/shipping-returns", priority: 0.3 },
-  { path: "/privacy-policy", priority: 0.3 },
-  { path: "/terms-of-service", priority: 0.3 },
+  { path: "/collections/all", priority: 0.9 },
+  { path: "/pages/contact", priority: 0.5 },
+  { path: "/policies/shipping-policy", priority: 0.3 },
+  { path: "/policies/privacy-policy", priority: 0.3 },
+  { path: "/policies/terms-of-service", priority: 0.3 },
 ];
 
 // ─── Helpers ──────────────────────────────────────────────────────────────
 
-/** Each segment encoded; a nested category slug keeps its `/` (W2V-C-05). */
+/** `/collections/<slug>`: one segment, a nested slug's `/` encoded. */
 const toCategoryPath = (slug) =>
-  String(slug).split("/").map(encodeURIComponent).join("/");
+  `/collections/${encodeURIComponent(String(slug))}`;
 
 const toDate = (value) => {
   const date = value ? new Date(value) : null;
@@ -88,7 +88,7 @@ async function fetchCategoryEntries() {
   return (data?.getClientSideCategories?.categories || [])
     .filter((category) => category?.slug)
     .map((category) => ({
-      url: toCanonicalUrl(`/${toCategoryPath(category.slug)}`),
+      url: toCanonicalUrl(toCategoryPath(category.slug)),
       changeFrequency: "weekly",
       priority: 0.7,
     }));

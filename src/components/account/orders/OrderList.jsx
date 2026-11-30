@@ -23,7 +23,7 @@ const OrderList = () => {
       {!loading && data.length === 0 && (
         <div className="wishlist_empty_box_inner">
           <p className="text-xl ">No orders found</p>
-          <Link href="/products" className="text_decoration_underline">
+          <Link href="/collections/all" className="text_decoration_underline">
             Go to Shopping
           </Link>
         </div>
@@ -63,7 +63,7 @@ const OrderList = () => {
             <div className="purchases_orderFooter">
               <p className="purchases_itemCount text-base">{cart.length} Items</p>
               <div className="purchases_orderFooter_inner">
-                <Link prefetch scroll={false} href={`/account/order/${item?._id}`} className="text-sm">
+                <Link prefetch scroll={false} href={`/account/orders/${item?._id}`} className="text-sm">
                   <p className="text-sm">View order</p>
                 </Link>
               </div>

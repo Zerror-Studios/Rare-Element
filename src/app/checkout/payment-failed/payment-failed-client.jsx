@@ -111,7 +111,7 @@ const PaymentFailedClient = () => {
           <p className="mt-2" role="alert">{retryError}</p>
         )}
         {orderId && !isGuestOrder && (
-          <Link className="underline block mt-2" href={`/account/order/${orderId}`}>View order</Link>
+          <Link className="underline block mt-2" href={`/account/orders/${orderId}`}>View order</Link>
         )}
         <p className="mt-4">Have Question? Contact Us at: </p>
         <Link className="underline block mt-1" href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</Link>

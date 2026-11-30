@@ -29,34 +29,12 @@ export const SIGNUP_PAGE_TYPES = {
  * (sign-in, password and token pages).
  */
 export const SIGNUP_POPUP_BLOCKED_PATHS = [
-  "/login",
+  "/account/login",
   "/forgot-password",
   "/reset-password",
   "/review",
   "/back-in-stock",
 ];
-
-/**
- * First path segments of Nahara's fixed routes. Any other top-level path is
- * the `[...categories]` catch-all, a collection page.
- */
-const FIXED_SEGMENTS = new Set([
-  "about-demo",
-  "api",
-  "back-in-stock",
-  "contact",
-  "email",
-  "forgot-password",
-  "login",
-  "lookbook",
-  "privacy-policy",
-  "reset-password",
-  "review",
-  "search",
-  "shipping-returns",
-  "terms-of-service",
-  "unsubscribe",
-]);
 
 /**
  * The merchant's tokens the pop-up takes (`view.styleVars`): colours and
@@ -81,6 +59,10 @@ export const getSignupPageType = (pathname) => {
   switch (first) {
     case "products":
       return path.split("/").length > 2 ? SIGNUP_PAGE_TYPES.PRODUCT : SIGNUP_PAGE_TYPES.OTHER;
+    // Shopify's paths (2026-12-01): `/collections/all` and every category
+    // at `/collections/<slug>`
+    case "collections":
+      return path.split("/").length > 2 ? SIGNUP_PAGE_TYPES.COLLECTION : SIGNUP_PAGE_TYPES.OTHER;
     case "checkout":
       return SIGNUP_PAGE_TYPES.CHECKOUT;
     case "account":
@@ -89,7 +71,7 @@ export const getSignupPageType = (pathname) => {
     case "pay":
       return SIGNUP_PAGE_TYPES.ORDER;
     default:
-      return FIXED_SEGMENTS.has(first) ? SIGNUP_PAGE_TYPES.OTHER : SIGNUP_PAGE_TYPES.COLLECTION;
+      return SIGNUP_PAGE_TYPES.OTHER;
   }
 };
 

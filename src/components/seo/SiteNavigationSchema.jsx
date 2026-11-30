@@ -5,7 +5,7 @@ import { toJsonLd } from "@/utils/json-ld";
 
 // PRD-014 FR-2.8 (UX-33): MenuData items are `{ title, link }`; reading
 // `name`/`path` produced "…undefined" URLs. Items without both are skipped.
-const NAVIGATION_ITEMS = [{ title: "All", link: "/products" }, ...MenuData];
+const NAVIGATION_ITEMS = [{ title: "All", link: "/collections/all" }, ...MenuData];
 
 const SiteNavigationSchema = () => {
   const schemaData = NAVIGATION_ITEMS.filter(

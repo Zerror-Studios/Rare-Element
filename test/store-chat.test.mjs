@@ -172,14 +172,14 @@ describe("errors", () => {
 describe("sign-in link", () => {
   it("returns to this page with the chat open", () => {
     const href = getChatSignInHref("/products/ring?size=7");
-    assert.ok(href.startsWith("/login?next="));
-    const next = decodeURIComponent(href.slice("/login?next=".length));
+    assert.ok(href.startsWith("/account/login?next="));
+    const next = decodeURIComponent(href.slice("/account/login?next=".length));
     assert.equal(next, "/products/ring?size=7&chat=open");
   });
 
   it("falls back to the home page", () => {
     const next = decodeURIComponent(
-      getChatSignInHref("").slice("/login?next=".length),
+      getChatSignInHref("").slice("/account/login?next=".length),
     );
     assert.equal(next, "/?chat=open");
   });
