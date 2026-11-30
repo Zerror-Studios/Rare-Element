@@ -36,7 +36,7 @@ describe("page types", () => {
       "/pay/abc": "ORDER",
       "/search": "OTHER",
       "/lookbook/summer": "OTHER",
-      "/pages/contact": "OTHER",
+      "/contact": "OTHER",
       "/policies/privacy-policy": "OTHER",
       "": "HOME",
     };

@@ -3,7 +3,7 @@
  * owner, 2026-12-01, backend PRD-054 context)
  *
  * The store's pages sit on Shopify's paths (`/products/<slug>`,
- * `/collections/all`, `/collections/<slug>`, `/pages/contact`,
+ * `/collections/all`, `/collections/<slug>`, `/contact`,
  * `/policies/*`, `/account/login`, `/account/orders/<id>`, `/cart`); the
  * live store's old indexed paths answer one permanent 308 to the new page,
  * and a product link's `?variant=<id>` picks that variant (Merchant Center
@@ -66,7 +66,7 @@ describe("legacy path redirects", () => {
       "/products": "/collections/all",
       "/collections": "/collections/all",
       "/collections/:collection/products/:product": "/products/:product",
-      "/contact": "/pages/contact",
+      "/pages/contact": "/contact",
       "/privacy-policy": "/policies/privacy-policy",
       "/terms-of-service": "/policies/terms-of-service",
       "/shipping-returns": "/policies/shipping-policy",
@@ -102,7 +102,7 @@ describe("page folders", () => {
     for (const page of [
       "src/app/collections/all/page.jsx",
       "src/app/collections/[slug]/page.jsx",
-      "src/app/pages/contact/page.jsx",
+      "src/app/contact/page.jsx",
       "src/app/policies/privacy-policy/page.jsx",
       "src/app/policies/terms-of-service/page.jsx",
       "src/app/policies/shipping-policy/page.jsx",
@@ -116,7 +116,7 @@ describe("page folders", () => {
   it("keeps no page on the old paths", () => {
     for (const page of [
       "src/app/products/page.jsx",
-      "src/app/contact/page.jsx",
+      "src/app/pages/contact/page.jsx",
       "src/app/login/page.jsx",
       "src/app/account/order/[id]/page.jsx",
     ]) {

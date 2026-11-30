@@ -165,7 +165,7 @@ const MobileHeader = ({ openCart }) => {
             <RiArrowRightSLine size={16} />
           </Link> */}
 
-          <Link scroll={false} href={"/pages/contact"} title='contact' className='menu_links_iner' onClick={() => closeMenu()}>
+          <Link scroll={false} href={"/contact"} title='contact' className='menu_links_iner' onClick={() => closeMenu()}>
             <h2 className='text-3xl capitalize '>contact</h2>
             <RiArrowRightSLine size={16} />
           </Link>

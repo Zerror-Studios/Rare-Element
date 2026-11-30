@@ -28,7 +28,7 @@ const SITEMAP_LOOKBOOK_LIMIT = 50;
 const STATIC_PATHS = [
   { path: "/", priority: 1 },
   { path: "/collections/all", priority: 0.9 },
-  { path: "/pages/contact", priority: 0.5 },
+  { path: "/contact", priority: 0.5 },
   { path: "/policies/shipping-policy", priority: 0.3 },
   { path: "/policies/privacy-policy", priority: 0.3 },
   { path: "/policies/terms-of-service", priority: 0.3 },

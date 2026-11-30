@@ -107,7 +107,9 @@ const nextConfig = {
         destination: "/products/:product",
         permanent: true,
       },
-      { source: "/contact", destination: "/pages/contact", permanent: true },
+      // Content pages sit at the root (owner 2026-12-01); /pages/<x> was live
+      // for a few hours, so it still forwards once
+      { source: "/pages/contact", destination: "/contact", permanent: true },
       {
         source: "/privacy-policy",
         destination: "/policies/privacy-policy",

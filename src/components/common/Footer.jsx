@@ -62,7 +62,7 @@ const footerLinksData = [
     links: [
       { label: "Home", href: "/" },
       // { label: "About ", href: "/about" },
-      { label: "Contact", href: "/pages/contact" },
+      { label: "Contact", href: "/contact" },
     ],
   },
   {
