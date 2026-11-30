@@ -58,7 +58,7 @@ const toRequestedSlug = (segment = "") => {
 };
 
 /**
- * `/collections/<slug>` (Shopify's path, backend PRD-053 context): one
+ * `/collections/<slug>` (Shopify's path, backend PRD-054 context): one
  * segment, so a nested slug's `/` is encoded.
  */
 const toCollectionPath = (slug) =>

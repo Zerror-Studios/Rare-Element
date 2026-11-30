@@ -1,6 +1,6 @@
 /**
  * Shopify paths and linked variants (backend storefront contract §1;
- * owner, 2026-12-01, backend PRD-053 context)
+ * owner, 2026-12-01, backend PRD-054 context)
  *
  * The store's pages sit on Shopify's paths (`/products/<slug>`,
  * `/collections/all`, `/collections/<slug>`, `/pages/contact`,

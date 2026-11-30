@@ -1,5 +1,5 @@
 /**
- * Legacy category paths (2026-12-01, backend PRD-053 context)
+ * Legacy category paths (2026-12-01, backend PRD-054 context)
  *
  * Categories lived at `/<slug>` until the store moved to Shopify's paths;
  * they are now at `/collections/<slug>`. Search engines still hold the old

@@ -90,7 +90,7 @@ const nextConfig = {
   },
 
   // The store's pages sit on Shopify's paths (owner, 2026-12-01; backend
-  // PRD-053 context). This live store's old paths are indexed, so each
+  // PRD-054 context). This live store's old paths are indexed, so each
   // answers one permanent 308 to its new page; Next keeps the query string.
   // Old category paths (`/<slug>`) are forwarded by `app/[...categories]`,
   // which has to look the category up first.
