@@ -3,6 +3,7 @@ import SeoHeader from '@/components/seo/SeoHeader'
 import Hero from '@/components/home/Hero'
 import { GET_CLIENT_SIDE_CATEGORY_BY_SLUG } from '@/graphql'
 import { serverQuery } from '@/lib/server-query'
+import { isNotFoundError } from '@/utils/errors'
 import { MenuData } from '@/helpers/MenuData'
 import { indexableRobots } from '@/utils/env'
 
@@ -51,13 +52,17 @@ export default async function Page() {
   try {
     const newEleganceSlug = "new-elegance";
     const giftGuideSlug = "gift-guide";
-    // Catch errors individually so missing categories don't fail the whole block
+    // A collection that doesn't exist leaves its section empty; any other
+    // failure (API down, a deploy restarting the gateway) throws, so the
+    // ISR regeneration fails and the last good page keeps being served
+    // instead of a home page with empty sections cached for 5 minutes.
     const fetchCategory = async (slug) => {
       try {
         const res = await serverQuery(GET_CLIENT_SIDE_CATEGORY_BY_SLUG, { slug });
         return res?.getClientSideCategory?.products || [];
       } catch (err) {
-        return [];
+        if (isNotFoundError(err)) return [];
+        throw err;
       }
     };
 
@@ -70,6 +75,7 @@ export default async function Page() {
     giftGuideProducts = giftGuideRes;
   } catch (error) {
     console.error("Error fetching homepage category data:", error.message);
+    throw error;
   }
 
   return (
